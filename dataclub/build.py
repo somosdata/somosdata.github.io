@@ -1,6 +1,9 @@
 # -*- coding: utf-8 -*-
-"""Genera las paginas de dataclubok.github.io. Correr: python3 build.py"""
+"""Genera las paginas de Data Club (somosdata.github.io/dataclub). Correr: python3 build.py"""
 import io, os
+
+# Carpeta donde vive Data Club dentro de somosdata.github.io
+BASE = "/dataclub"
 
 # Pixel de Meta. Pegar aca el ID del dataset y correr: python3 build.py
 META_PIXEL  = ""
@@ -383,13 +386,14 @@ fbq('init','%s');fbq('track','PageView');
 </script>
 """ % META_PIXEL) if META_PIXEL else ""
 
-base="/home/claude/dataclubok.github.io"
+base=os.path.dirname(os.path.abspath(__file__))
 for folder,title,desc,here,body in PAGES:
     nav="".join(u'<a href="%s"%s>%s</a>'%(h," aria-current=\"page\"" if h==here else "",l)
                 for h,l in NAV)
     fnav="".join(u'<a href="%s">%s</a>'%(h,l) for h,l in NAV)
     html=SHELL.format(title=title,desc=desc,nav=nav,fnav=fnav,body=body,
                       ig="data.club1",wa=WA_CONSULTA,pixel=PIXEL)
+    html=html.replace('href="/','href="'+BASE+'/').replace('src="/','src="'+BASE+'/')
     d=os.path.join(base,folder) if folder else base
     if folder and not os.path.isdir(d): os.makedirs(d)
     io.open(os.path.join(d,"index.html"),"w",encoding="utf-8").write(html)

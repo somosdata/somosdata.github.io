@@ -408,7 +408,7 @@ document.addEventListener("click",e=>{
   if(e.target.closest("#verpedido")){ cerrarFicha(); sheet(true); return; }
   const cp=e.target.closest("#copiar");
   if(cp){
-    const u=location.origin+"/productos/?p="+encodeURIComponent(cp.dataset.slug);
+    const u=location.origin+"/dataclub/productos/?p="+encodeURIComponent(cp.dataset.slug);
     if(navigator.clipboard){ navigator.clipboard.writeText(u).then(
       ()=>toast("Link copiado"),()=>toast(u)); } else toast(u);
     return;
@@ -465,7 +465,7 @@ if(qin) qin.addEventListener("input",e=>{ texto=e.target.value.trim().toLowerCas
   if(!document.getElementById("grid")&&!document.getElementById("destacados")) return;
   chips();
   try{
-    const fr=await fetch("/fotos.json?_="+Date.now(),{cache:"no-store"});
+    const fr=await fetch("/dataclub/fotos.json?_="+Date.now(),{cache:"no-store"});
     if(fr.ok) FOTOS=await fr.json();
   }catch(e){}
   try{

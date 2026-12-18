@@ -3,142 +3,51 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Data Club · Camisetas y shorts de fútbol</title>
-<meta name="description" content="Camisetas y shorts de clubes y selecciones, actuales y retro. Paraná, Entre Ríos. Envíos a todo el país.">
-<meta property="og:title" content="Data Club · Camisetas y shorts de fútbol">
-<meta property="og:description" content="Camisetas y shorts de clubes y selecciones, actuales y retro. Paraná, Entre Ríos. Envíos a todo el país.">
+<title>Somos Data</title>
+<meta name="description" content="Data Club y Data Marketing, de Paraná, Entre Ríos.">
+<meta property="og:title" content="Somos Data">
+<meta property="og:description" content="Data Club y Data Marketing, de Paraná, Entre Ríos.">
 <meta property="og:type" content="website">
-<link rel="icon" href="/logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=Archivo+Black&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/estilo.css">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--t:#6acdce;--d:#327d93}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;min-height:100svh;background:#000;color:#fff;font:16px/1.5 Poppins,system-ui,sans-serif;display:flex;flex-direction:column;justify-content:center;padding:40px 18px;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-20%;background:radial-gradient(40% 35% at 20% 15%,rgba(94,193,205,.18),transparent 70%),radial-gradient(45% 40% at 85% 90%,rgba(50,125,147,.22),transparent 70%);pointer-events:none}
+main{position:relative;max-width:1000px;width:100%;margin:0 auto}
+h1{font-family:"Archivo Black",Poppins,sans-serif;font-size:clamp(44px,11vw,104px);line-height:.92;letter-spacing:-.01em;text-transform:uppercase;animation:in .9s cubic-bezier(.65,0,.2,1) both}
+h1 span{color:var(--t)}
+.sub{color:#9aa9aa;margin:14px 0 36px;animation:in .9s .1s cubic-bezier(.65,0,.2,1) both}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{position:relative;display:flex;flex-direction:column;gap:18px;padding:28px;border-radius:24px;background:#0b0f0f;border:1px solid #1d2a2b;text-decoration:none;color:#fff;overflow:hidden;transition:transform .5s cubic-bezier(.65,0,.2,1),border-color .4s;animation:in .9s cubic-bezier(.65,0,.2,1) both}
+.card:nth-child(1){animation-delay:.2s}.card:nth-child(2){animation-delay:.3s}
+.card::after{content:"";position:absolute;inset:auto -30% -60% -30%;height:90%;background:radial-gradient(closest-side,rgba(106,205,206,.28),transparent);opacity:0;transition:opacity .5s}
+.card:hover,.card:focus-visible{transform:translateY(-6px);border-color:var(--d)}
+.card:hover::after,.card:focus-visible::after{opacity:1}
+.card:focus-visible{outline:2px solid var(--t);outline-offset:4px}
+.card img{height:64px;width:auto;align-self:flex-start}
+.card h2{font-size:clamp(28px,4vw,40px);line-height:1;letter-spacing:-.02em}
+.card p{color:#9aa9aa}
+.go{margin-top:auto;display:inline-flex;align-items:center;gap:10px;font-weight:600;color:var(--t)}
+.go i{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--t);color:#000;font-style:normal;transition:transform .4s}
+.card:hover .go i{transform:translateX(4px)}
+footer{position:relative;margin-top:40px;color:#5f6d6e;font-size:13px}
+@keyframes in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media(max-width:640px){.cards{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-<header class="top">
-  <div class="in">
-    <a class="brand" href="/"><img src="/logo.png" alt=""><span>DATA CLUB</span></a>
-    <nav class="nav"><a href="/" aria-current="page">Inicio</a><a href="/productos/">Productos</a><a href="/nosotros/">Nosotros</a><a href="/envios/">Envíos</a><a href="/mayoristas/">Mayoristas</a><a href="/preguntas/">Preguntas</a></nav>
-  </div>
-</header>
-
-<div class="wrap">
-
-  <div class="hero">
-    <img src="/logo.png" alt="Data Club">
-    <h1>DATA CLUB</h1>
-    <div class="rule"></div>
-    <p class="sub">Camisetas y shorts de clubes y selecciones, actuales y retro.
-      Todas <b>versión jugador</b>.<br>
-      <b>Paraná, Entre Ríos</b> · Envíos a todo el país</p>
-    <div class="cta">
-      <a class="p" href="/productos/">Ver productos</a>
-      <a class="g" href="https://wa.me/5493434068333?text=Hola%20Data%20Club%21%20Te%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener">Escribinos</a>
-    </div>
-    <div class="perks">
-      <div class="perk"><b>Versión jugador</b><span>Toda la ropa que traemos es tela versión jugador</span></div>
-      <div class="perk"><b>Envíos</b><span>A todo el país, y en moto dentro de Paraná</span></div>
-      <div class="perk"><b>Retiro</b><span>Dos puntos en Paraná, a coordinar</span></div>
-    </div>
-  </div>
-
-  <section class="sec">
-    <h2>DESTACADOS</h2>
-    <div class="rule"></div>
-    <div class="grid" id="destacados"></div>
-    <a class="btn vertodo" href="/productos/">Ver todos los productos</a>
-  </section>
-
-  <section class="sec">
-    <h2>QUIÉNES SOMOS</h2>
-    <div class="rule"></div>
-    <div class="lead">
-      <p>Somos <b>Data Club</b>, un emprendimiento de Paraná, Entre Ríos.</p>
-      <p>Arrancamos con una idea simple: que ponerte la camiseta de tu equipo no tenga que ser un lujo.
-         Traemos camisetas y shorts de clubes y selecciones, actuales y retro, con buena calidad
-         y a precios que aguantan cualquier comparación.</p>
-      <p class="kick">Al final, la camiseta no es una prenda más: es la que te ponés cuando juega el tuyo.</p>
-    </div>
-    <a class="btn vertodo" href="/nosotros/">Conocenos más</a>
-  </section>
-
-  <section class="sec">
-    <h2>CÓMO COMPRAR</h2>
-    <div class="rule"></div>
-
-    <div class="steps">
-      <div class="step">
-        <h3>Elegí tu talle</h3>
-        <p>Entrá a Productos, buscá el modelo, elegí el talle y tocá Agregar a mi pedido.
-           Podés sumar todas las prendas que quieras antes de mandarlo.</p>
-      </div>
-      <div class="step">
-        <h3>Mirala antes de pagar</h3>
-        <p>Te mandamos fotos y video de la prenda exacta que te llevás.
-           Lo que ves es lo que recibís.</p>
-      </div>
-      <div class="step">
-        <h3>Pagá y coordinamos</h3>
-        <p>Transferencia, o efectivo si retirás. Arreglamos envío o punto de retiro
-           y la camiseta sale.</p>
-      </div>
-    </div>
-
-    <p class="note"><b>Tener en cuenta:</b> por el momento no hacemos cambios, ni por talle ni por modelo.
-       Por eso te mostramos todo en detalle antes de cerrar la compra.</p>
-  </section>
-
-  <section class="sec">
-    <h2>SEGUINOS</h2>
-    <div class="rule"></div>
-    <a class="handle" href="https://instagram.com/data.club1" target="_blank" rel="noopener">@data.club1</a>
-    <div id="igbox">
-      <div class="igbox">
-        <p>Ahí subimos los ingresos nuevos, los talles que entran y lo que se va.
-           Si no te querés quedar afuera de un modelo, seguinos.</p>
-        <a class="btn" href="https://instagram.com/data.club1" target="_blank" rel="noopener">Ver el Instagram</a>
-      </div>
-    </div>
-  </section>
-
-
-  <footer>
-    <div class="fnav"><a href="/">Inicio</a><a href="/productos/">Productos</a><a href="/nosotros/">Nosotros</a><a href="/envios/">Envíos</a><a href="/mayoristas/">Mayoristas</a><a href="/preguntas/">Preguntas</a></div>
-    Data Club · Paraná, Entre Ríos<br>
-    <a href="https://instagram.com/data.club1" target="_blank" rel="noopener">@data.club1</a>
-  </footer>
+<main>
+<h1>Somos <span>Data</span></h1>
+<p class="sub">Dos proyectos de Paraná, Entre Ríos. Elegí a dónde querés ir.</p>
+<div class="cards">
+<a class="card" href="/dataclub/"><img src="/dataclub/logo.png" alt=""><h2>Data Club</h2><p>Camisetas y shorts de clubes y selecciones, actuales y retro. Envíos a todo el país.</p><span class="go">Entrar <i>→</i></span></a>
+<a class="card" href="/datamarketing/"><img src="data:image/png;base64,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" alt=""><h2>Data Marketing</h2><p>Agencia de marketing: estrategia, contenido y publicidad para marcas que quieren crecer.</p><span class="go">Entrar <i>→</i></span></a>
 </div>
-
-<button class="cartfab" id="cartfab" aria-label="Ver tu pedido">
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2"
-       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9L5 8z"/>
-    <path d="M9 8V6.4A3 3 0 0 1 12 3.4a3 3 0 0 1 3 3V8"/>
-  </svg>
-  <span>Tu pedido</span><span class="cnt" id="cartn">0</span>
-</button>
-<div class="ov" id="ov"></div>
-<div class="ov" id="ov2"></div>
-<div class="modal" id="ficha" role="dialog" aria-modal="true" aria-label="Producto">
-  <div class="fbar">
-    <button class="fback" id="fback">← Volver al catálogo</button>
-    <button class="sh-x" id="fx" aria-label="Cerrar">&times;</button>
-  </div>
-  <div id="fcont"></div>
-</div>
-<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Tu pedido">
-  <div class="sh-head"><h3>TU PEDIDO</h3><button class="sh-x" id="shx" aria-label="Cerrar">&times;</button></div>
-  <div id="items"></div>
-  <div id="foot"></div>
-</aside>
-<a class="wafab" href="https://wa.me/5493434068333?text=Hola%20Data%20Club%21%20Te%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
-  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1"
-       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M21 11.6a8.4 8.4 0 0 1-8.5 8.4 8.7 8.7 0 0 1-3.9-.9L3 21l1.9-5.1A8.3 8.3 0 0 1 4 12.1 8.4 8.4 0 0 1 12.5 3.2 8.4 8.4 0 0 1 21 11.6z"/>
-  </svg>
-  <span>WhatsApp</span>
-</a>
-<div class="toast" id="toast"></div>
-<script src="/app.js" defer></script>
+<footer>© 2026 · Paraná, Entre Ríos</footer>
+</main>
 </body>
 </html>

@@ -1,19 +1,25 @@
-# dataclubok.github.io
+# somosdata.github.io
 
-Web de Data Club (Paraná, Entre Ríos).
+Sitio de Data (Paraná, Entre Ríos), con dos webs:
 
-## Cómo se actualiza el stock
+- `/` — portada con links a las dos marcas (`index.html`)
+- `/dataclub/` — Data Club, camisetas y shorts de fútbol
+- `/datamarketing/` — Data Marketing, agencia de marketing (una sola página, `datamarketing/index.html`)
+
+## Data Club
 
 Los productos salen de la planilla de Google "Data Club · Catálogo web"
 (pestaña `Catalogo`), compartida como "cualquier persona con el enlace".
 Cambiar un precio, marcar `Mostrar = NO` o agregar una fila se refleja
 en la web sin tocar código.
 
-## Estructura
+Todo está en la carpeta `dataclub/`:
 
 - `index.html` y las carpetas `productos/`, `nosotros/`, `envios/`,
   `mayoristas/`, `preguntas/` — páginas generadas
 - `estilo.css` — estilos de todo el sitio
 - `app.js` — catálogo, carrito y feed de Instagram
-- `build.py` — genera las páginas. Correr `python3 build.py` después
-  de editarlo; no editar los `index.html` a mano
+- `build.py` — genera las páginas. Correr `python3 dataclub/build.py`
+  después de editarlo; no editar los `index.html` a mano. Las rutas
+  llevan el prefijo `/dataclub` (constante `BASE`).
+- `sync_fotos.py` — arma `fotos.json`; correrlo desde la carpeta `dataclub/`
