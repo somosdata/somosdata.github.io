@@ -39,7 +39,7 @@ a:hover .r>span,button:hover .r>span,a:focus-visible .r>span{transform:translate
 
 <style>
 #loader{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;animation:lout .9s var(--ease) 1.5s forwards}
-#loader img{width:72px;height:72px;animation:lpulse 1.2s ease-in-out infinite alternate}
+#loader img{width:auto;height:64px;animation:lpulse 1.2s ease-in-out infinite alternate}
 #loader .lbl{position:absolute;left:20px;bottom:20px;font-size:14px;color:var(--ink)}
 #loader .lbl b{color:var(--a);font-weight:500}
 @keyframes lout{to{transform:translateY(-100%);visibility:hidden}}
@@ -51,7 +51,7 @@ a:hover .r>span,button:hover .r>span,a:focus-visible .r>span{transform:translate
 <style>
 .top{position:fixed;z-index:60;top:0;left:0;right:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:14px 18px;pointer-events:none}
 .top>*{pointer-events:auto}
-.top .mk{width:34px;height:34px;display:block}
+.top .mk{height:30px;width:auto;display:block}
 .pills{display:flex;gap:8px}
 .pill{color:#eef6f6;display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 8px 0 18px;border-radius:999px;border:0;background:rgba(30,44,46,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font:500 13px var(--mono);letter-spacing:.06em;text-decoration:none;cursor:pointer}
 .pill i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#eef6f6;color:#050706;font-style:normal;font-size:14px}
@@ -115,7 +115,7 @@ a:hover .r>span,button:hover .r>span,a:focus-visible .r>span{transform:translate
 @keyframes float{from{transform:translate(-50%,-52%)}to{transform:translate(-50%,-48%)}}
 .hero .wrap{position:relative;width:100%;padding-bottom:20px}
 .word{font-size:clamp(58px,13vw,200px);line-height:.86;letter-spacing:-.045em;margin-left:-.04em}
-.word .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.word .ln{display:block;overflow:hidden;padding-bottom:.22em;margin-bottom:-.16em}
 .word .d{font-weight:700}.word .m{font-family:"Roboto Slab",serif;font-weight:300;letter-spacing:-.05em}
 .rise span{display:inline-block;transform:translateY(110%);animation:up 1s var(--ease) forwards;animation-delay:calc(1.75s + var(--i)*45ms)}
 @keyframes up{to{transform:none}}
@@ -242,6 +242,8 @@ a:hover .r>span,button:hover .r>span,a:focus-visible .r>span{transform:translate
 .track span{display:flex;align-items:center;gap:28px;padding-right:28px;white-space:nowrap;font-size:clamp(30px,5vw,64px);font-weight:600;letter-spacing:-.03em}
 .track.rev span{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--mute);letter-spacing:0}
 .track i{width:12px;height:12px;border-radius:50%;background:var(--grad);flex:none}
+.track img{height:clamp(34px,5vw,60px);width:auto;max-width:220px;object-fit:contain;filter:grayscale(1) brightness(0);opacity:.85;transition:filter .4s,opacity .4s}
+.track img:hover{filter:none;opacity:1}
 .mq:hover .track{animation-play-state:paused}
 @keyframes mq{to{transform:translateX(-50%)}}
 </style>
@@ -279,7 +281,7 @@ a:hover .r>span,button:hover .r>span,a:focus-visible .r>span{transform:translate
 .pp .vs{position:absolute;inset:0;background-size:220% 220%;animation:pan 16s ease-in-out infinite alternate;filter:grayscale(.2)}
 .pp .ini{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(90px,14vw,170px);font-weight:700;letter-spacing:-.05em;color:rgba(238,246,246,.9);mix-blend-mode:overlay}
 .pp .cap{position:absolute;inset:auto 0 0 0;padding:20px 22px;background:linear-gradient(0deg,rgba(5,7,6,.9),transparent)}
-.pp b{display:block;font-size:26px;letter-spacing:-.02em}
+.pp b{display:block;font-size:26px;letter-spacing:-.02em;line-height:1.1;color:#fff}
 .pp span{display:block;font-size:14px;color:var(--mute)}
 .pp .lbl{color:var(--a);margin-top:4px}
 @media(max-width:760px){.team{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:76%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.pp{scroll-snap-align:start}}
@@ -288,9 +290,9 @@ a:hover .r>span,button:hover .r>span,a:focus-visible .r>span{transform:translate
 <div class="wrap">
 <div class="head rv"><h2>Equipo</h2><p>Somos tres socios que estudiamos marketing juntos y llevamos cada cuenta de cerca, con trato directo.</p></div>
 <div class="team">
-<article class="pp rv"><div class="vs v1" data-video=""></div><div class="ini" aria-hidden="true">L</div><div class="cap"><b>Lucho</b><span>Luciano Zeballos</span><p class="lbl">DIRECCIÓN &amp; ESTRATEGIA</p></div></article>
-<article class="pp rv"><div class="vs v2" data-video=""></div><div class="ini" aria-hidden="true">N</div><div class="cap"><b>Nico</b><span>Alexis Raffo</span><p class="lbl">DIRECCIÓN &amp; ESTRATEGIA</p></div></article>
-<article class="pp rv"><div class="vs v3" data-video=""></div><div class="ini" aria-hidden="true">A</div><div class="cap"><b>Arman</b><span>Armando Bernardis</span><p class="lbl">DIRECCIÓN &amp; ESTRATEGIA</p></div></article>
+<article class="pp rv"><div class="vs v1" data-video=""></div><div class="ini" aria-hidden="true">L</div><div class="cap"><b>Luciano Zeballos</b><p class="lbl">DIRECCIÓN &amp; ESTRATEGIA</p></div></article>
+<article class="pp rv"><div class="vs v2" data-video=""></div><div class="ini" aria-hidden="true">N</div><div class="cap"><b>Nicolás Raffo</b><p class="lbl">DIRECCIÓN &amp; ESTRATEGIA</p></div></article>
+<article class="pp rv"><div class="vs v3" data-video=""></div><div class="ini" aria-hidden="true">A</div><div class="cap"><b>Armando Bernardis</b><p class="lbl">DIRECCIÓN &amp; ESTRATEGIA</p></div></article>
 </div>
 </div>
 </section>
@@ -312,7 +314,7 @@ a:hover .r>span,button:hover .r>span,a:focus-visible .r>span{transform:translate
 <div class="wrap">
 <div class="head rv"><h2>Preguntas <span class="it">frecuentes</span></h2><p>Lo que más nos consultan antes de empezar a trabajar juntos.</p></div>
 <div class="faq">
-<details class="rv"><summary><span class="lbl">01</span><span class="q">¿Con qué tipo de marcas trabajan?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><p>Con marcas de rubros muy distintos: turismo, salud, gastronomía, indumentaria, comercio y servicios profesionales, entre otros. Estamos en Paraná y trabajamos con marcas de toda la provincia y de afuera.</p></div></details>
+<details class="rv"><summary><span class="lbl">01</span><span class="q">¿Con qué tipo de marcas trabajan?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><p>Con marcas de rubros muy distintos: turismo, salud, gastronomía, indumentaria, comercio y servicios profesionales, entre otros. Estamos en Paraná y trabajamos con marcas de cualquier lugar.</p></div></details>
 <details class="rv"><summary><span class="lbl">02</span><span class="q">¿Ustedes graban el contenido?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><p>Sí. Organizamos jornadas de grabación con cámara, celular y dron. Si tu marca está lejos, también podemos trabajar con guiones: grabás vos y nosotros editamos y publicamos.</p></div></details>
 <details class="rv"><summary><span class="lbl">03</span><span class="q">¿La inversión en publicidad está incluida?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><p>No. La pauta de Meta Ads o Google Ads la paga la marca aparte. Nosotros nos encargamos de la estrategia, las creatividades, la segmentación y la optimización de las campañas.</p></div></details>
 <details class="rv"><summary><span class="lbl">04</span><span class="q">¿Cómo sé si está funcionando?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><p>Hacemos seguimiento semanal del contenido y las campañas, y todos los meses te presentamos un informe con los resultados y los próximos pasos.</p></div></details>
@@ -370,7 +372,7 @@ form{display:grid;gap:4px}
 <div><dt>WHATSAPP</dt><dd><a href="https://wa.me/5493434068333" target="_blank" rel="noopener">343 406-8333</a></dd></div>
 <div><dt>INSTAGRAM</dt><dd><a href="https://www.instagram.com/datamarketing.ads/" target="_blank" rel="noopener">@datamarketing.ads</a></dd></div>
 <div><dt>BASE</dt><dd>Paraná, Entre Ríos</dd></div>
-<div><dt>TRABAJAMOS CON</dt><dd>Marcas de toda la provincia y de afuera</dd></div>
+<div><dt>TRABAJAMOS CON</dt><dd>Marcas de cualquier lugar</dd></div>
 </dl>
 </div>
 <div class="rv">
@@ -486,9 +488,10 @@ document.querySelectorAll('.rv,.big').forEach(el=>io.observe(el));
 
 /* marquee */
 {
-  const names=[...document.querySelectorAll('#brands li')].map(li=>li.textContent);
+  const names=[...document.querySelectorAll('#brands li')].map(li=>({n:li.textContent,l:li.dataset.logo||''}));
   const half=Math.ceil(names.length/2);
-  const row=list=>{const one='<span>'+list.map(n=>esc(n)+'<i></i>').join('')+'</span>';return one+one};
+  const item=b=>b.l?'<img src="'+esc(b.l)+'" alt="" loading="lazy">':esc(b.n);
+  const row=list=>{const one='<span>'+list.map(b=>item(b)+'<i></i>').join('')+'</span>';return one+one};
   $('mq1').innerHTML=row(names.slice(0,half));
   $('mq2').innerHTML=row(names.slice(half));
 }
