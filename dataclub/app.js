@@ -43,11 +43,12 @@ function stockDe(x){
 }
 let FOTOS={};
 const dUrl=(id,w)=>"https://lh3.googleusercontent.com/d/"+id+"=w"+w;
-/* URLs propias de la planilla, si no las hay usa fotos.json (ids de Drive) */
+/* Primero las fotos propias de Drive (fotos.json); si no hay, las URLs de la
+   columna Foto de la planilla (fotos provisorias del proveedor) */
 function fotos(d,w){
-  const own=String(d.foto||"").split(/[\s,]+/).map(x=>x.trim()).filter(x=>/^https?:/i.test(x));
-  if(own.length) return own;
-  return (FOTOS[slug(d)]||[]).map(id=>dUrl(id,w||700));
+  const drive=FOTOS[slug(d)]||[];
+  if(drive.length) return drive.map(id=>dUrl(id,w||700));
+  return String(d.foto||"").split(/[\s,]+/).map(x=>x.trim()).filter(x=>/^https?:/i.test(x));
 }
 function nombre(d){
   const art = d.tipo.toLowerCase()==="short" ? "el short" : "la camiseta";
@@ -164,7 +165,8 @@ function fichaHTML(d){
   const ts=talles(d), fs=fotos(d,1100), th=fotos(d,160), ago=agotado(d);
   const q=qualCls(d);
   const main=fs.length
-    ? '<img id="fimg" src="'+esc(fs[FOTO]||fs[0])+'" alt="'+esc(d.club+" "+d.modelo)+'">'
+    ? '<img id="fimg" src="'+esc(fs[FOTO]||fs[0])+'" alt="'+esc(d.club+" "+d.modelo)+'" '
+      +'onerror="this.style.visibility=\'hidden\'" onload="this.style.visibility=\'\'">'
     : NOIMG;
   const thumbs = fs.length>1
     ? '<div class="fthumbs">'+fs.map((u,i)=>'<button data-foto="'+i+'" aria-pressed="'+(i===FOTO)+'">'

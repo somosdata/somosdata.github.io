@@ -17,6 +17,9 @@ Talles: `M` = 1 unidad, `M(3)` = 3, `M(0)` = agotado. Si todos los talles
 están en `(0)`, el producto se muestra al final como "Sin stock" cuando tiene
 foto, y se oculta cuando no tiene. Para eso, dejar `Mostrar = SI`.
 
+Las fotos propias de Drive (`fotos.json`) tienen prioridad. Si un producto no tiene,
+se usan las URLs de la columna `Foto (URL)` de la planilla (fotos provisorias del proveedor).
+
 Todo está en la carpeta `dataclub/`:
 
 - `index.html` y las carpetas `productos/`, `nosotros/`, `envios/`,
