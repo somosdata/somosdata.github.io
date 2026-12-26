@@ -42,6 +42,29 @@ F={
  "1kICVwGhko5tfyvjOzKuJiU7RVmiFmnst":("PSG",SHO),
  "1F_tRjcvDR8HxOIHRX1HzQ8MnofkeoqrA":("Real Madrid",SHO),
  "1pn4E0lH5lEaCiAdXwFUvASyjnCAKIkwX":("Espana 19",SHO),
+ # copias de fotos del proveedor (.webp), provisorias
+ "1Djim2IEbUg0kDIteiLY05C6hjZ7G6Pwp":("Bayern titular",CAM),
+ "16qEmluqwc9DxM6DWVMjs7d0Zt0Vu7px4":("River titular 26-27",CAM),
+ "1b9lPM6rutAQWI-GZkFNxNts0Acd3vEuq":("Manchester City titular 26-27",CAM),
+ "1sm4p2aCXbRp5Sb8YajvPBF43NTxoQM6K":("Arsenal alternativa",CAM),
+ "1SqopFxrNMtn9FsWqU4TW6GNYBin4iGz0":("Argentina retro 2006",CAM),
+ "1sGkOEnihg4eKw8mDf2fyKTMex_y-gT1S":("Real Madrid retro 2006 blanca",CAM),
+ "1mugPxzD4opgNTebcc_pin5wEc05wHskJ":("Boca retro Quilmes",CAM),
+ "1WG1XmlUapOac4FYlzvZqPakwuEgYF3Q5":("Boca retro Pepsi",CAM),
+ "1jDwi1Qj5H5VQ-V0ZdbVhy3OWzqTYnpfz":("River tricolor 26-27",CAM),
+ "1Z0hPXJXcTh-_iStNWqieX5FnzzHTxD8J":("Boca alternativa 26-27",CAM),
+ "1Rfep-Xe0fo8LGB9ya3L2JVwZhcHly00F":("Boca 120 aniversario",CAM),
+ "1pbJTl7CuxrCa7OKjhFtEMmOuNyBAVrfS":("Milan retro Kaká",CAM),
+ "129eg8BhmQvUW27uI2vesDZMfdw68Fbet":("Liverpool retro Gerrard",CAM),
+ "16wZeHJ6xQ8Yau1Lpfbm4QX30oLHMx6R9":("United retro Tevez",CAM),
+ "1JOEWDxyQ1PYpu2MW0hxQs9tjdUMBmJTG":("Noruega titular Haaland estándar",CAM),
+ "1oArboMiJKmdNICS1drZ5yZBnZ2Nvsi2x":("Real Madrid alternativa verde estándar",CAM),
+ "1sJp6pRct2eaTs1jAI6turmSJLjkrA0S3":("Manchester City alternativa Enzo estándar",CAM),
+ "1dQRFdKKKLIQc5AuCiJ5mmbLUdeLyUr5X":("Independiente alternativa estándar",CAM),
+ "13Hk-AE4jc0TjA_nstaHUUHlqULYBztK5":("River retro estándar",CAM),
+ "1JvPJFy8o26NnHH9j25bpQE_OLwCq5fsY":("Short Boca",SHO),
+ "1bgn4gyVTxfO3ieiLSxDvIZsDaivO85zd":("Short River",SHO),
+ "1WwpFKb_T6RbaOXgTJ7O1mHiG_E_irkeC":("Short Real Madrid tiras negras",SHO),
 }
 # carpeta -> fila de la planilla (club, modelo, tipo, calidad)
 M={
@@ -81,6 +104,28 @@ M={
  "Barcelona titular Yamal estandar":("Barcelona","Titular (Yamal)","Camiseta","Est\u00e1ndar"),
  "Real Madrid suplente Valverde estandar":("Real Madrid","Suplente","Camiseta","Est\u00e1ndar"),
  "Portugal Ronaldo estandar":      ("Portugal","Titular (Ronaldo)","Camiseta","Est\u00e1ndar"),
+ "Bayern titular": ("Bayern Munich","Titular","Camiseta","Premium"),
+ "River titular 26-27": ("River Plate","Titular 26/27","Camiseta","Premium"),
+ "Manchester City titular 26-27": ("Manchester City","Titular 26/27","Camiseta","Premium"),
+ "Arsenal alternativa": ("Arsenal","Alternativa","Camiseta","Premium"),
+ "Argentina retro 2006": ("Argentina","Retro 2006","Camiseta","Retro"),
+ "Real Madrid retro 2006 blanca": ("Real Madrid","Retro 2006 blanca","Camiseta","Retro"),
+ "Boca retro Quilmes": ("Boca Juniors","Retro 2000/01 Quilmes","Camiseta","Retro"),
+ "Boca retro Pepsi": ("Boca Juniors","Retro 2004/05 Pepsi","Camiseta","Retro"),
+ "River tricolor 26-27": ("River Plate","Tricolor 26/27","Camiseta","Premium"),
+ "Boca alternativa 26-27": ("Boca Juniors","Alternativa 26/27","Camiseta","Premium"),
+ "Boca 120 aniversario": ("Boca Juniors","120 Aniversario","Camiseta","Premium"),
+ "Milan retro Kaká": ("Milan","Retro 2007 (Kaká)","Camiseta","Retro"),
+ "Liverpool retro Gerrard": ("Liverpool","Retro 2007 (Gerrard)","Camiseta","Retro"),
+ "United retro Tevez": ("Manchester United","Retro 2008 (Tevez)","Camiseta","Retro"),
+ "Noruega titular Haaland estándar": ("Noruega","Titular 2026","Camiseta","Estándar"),
+ "Real Madrid alternativa verde estándar": ("Real Madrid","Alternativa 26/27 verde","Camiseta","Estándar"),
+ "Manchester City alternativa Enzo estándar": ("Manchester City","Alternativa 26/27","Camiseta","Estándar"),
+ "Independiente alternativa estándar": ("Independiente","Alternativa 27","Camiseta","Estándar"),
+ "River retro estándar": ("River Plate","Retro","Camiseta","Estándar"),
+ "Short Boca": ("Boca Juniors","Titular","Short","Premium"),
+ "Short River": ("River Plate","Titular","Short","Premium"),
+ "Short Real Madrid tiras negras": ("Real Madrid","Titular tiras negras","Short","Premium"),
  # pendientes de confirmar: Chelsea suplente estandar, Barcelona titular Yamal estandar,
  # Real Madrid suplente Valverde estandar, River suplente estandar, Portugal Ronaldo estandar
 }
@@ -94,6 +139,9 @@ for f in files: por[f["parentId"]].append(f)
 out={}; pend=[]
 for fid,(nom,sec) in F.items():
     fs=sorted(por.get(fid,[]),key=lambda f:f["title"])
+    # si ya hay fotos propias en la carpeta, las .webp del proveedor no se usan
+    propias=[f for f in fs if not f["title"].lower().endswith(".webp")]
+    fs=propias or fs
     if not fs: pend.append((nom,"sin fotos")); continue
     if nom not in M: pend.append((nom,"%d fotos, falta confirmar"%len(fs))); continue
     out[slug(*M[nom])]=[f["id"] for f in fs]
