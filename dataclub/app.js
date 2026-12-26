@@ -113,6 +113,25 @@ function visibles(){
     return true;
   }).sort((a,b)=>(agotado(a)-agotado(b))||(a.orden-b.orden));
 }
+/* Destacados variados: una premium, una retro, un short y una estandar, de clubes
+   distintos y con foto. De cada grupo va la que mas stock tiene, asi se renueva sola. */
+function destacados(){
+  const cant=d=>talles(d).reduce((n,x)=>n+x.q,0);
+  const pool=visibles().filter(d=>talles(d).length&&fotos(d).length)
+    .sort((a,b)=>(cant(b)-cant(a))||(a.orden-b.orden));
+  const short=d=>d.tipo.toLowerCase()==="short";
+  const grupos=[d=>!short(d)&&qualCls(d)===" pre", d=>!short(d)&&qualCls(d)===" ret",
+                short, d=>!short(d)&&qualCls(d)===""];
+  const l=[];
+  const suma=f=>{
+    const c=pool.filter(d=>f(d)&&l.indexOf(d)<0);
+    const p=c.filter(d=>!l.some(x=>x.club===d.club))[0]||c[0];
+    if(p&&l.length<DESTACADOS) l.push(p);
+  };
+  grupos.forEach(suma);
+  while(l.length<DESTACADOS&&l.length<pool.length) suma(()=>true);
+  return l;
+}
 function qualCls(d){
   const c=(d.calidad||"").toLowerCase();
   if(c.indexOf("pre")===0) return " pre";
@@ -257,7 +276,7 @@ function render(){
   }
   const dest=document.getElementById("destacados");
   if(dest){
-    const l=visibles().filter(d=>!agotado(d)).slice(0,DESTACADOS);
+    const l=destacados();
     dest.innerHTML=l.map(tarjeta).join("");
   }
 }

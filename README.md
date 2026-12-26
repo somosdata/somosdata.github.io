@@ -20,6 +20,9 @@ foto, y se oculta cuando no tiene. Para eso, dejar `Mostrar = SI`.
 Las fotos propias de Drive (`fotos.json`) tienen prioridad. Si un producto no tiene,
 se usan las URLs de la columna `Foto (URL)` de la planilla (fotos provisorias del proveedor).
 
+Los destacados del inicio se eligen solos: una premium, una retro, un short y una estándar,
+de clubes distintos, con foto y con más stock dentro de su grupo.
+
 Todo está en la carpeta `dataclub/`:
 
 - `index.html` y las carpetas `productos/`, `nosotros/`, `envios/`,
