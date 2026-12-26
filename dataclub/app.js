@@ -32,6 +32,8 @@ function talles(d){
     return m ? {t:m[1].trim(), q:parseInt(m[2],10), exp:true} : {t:x, q:1, exp:false};
   }).filter(x=>x.q>0);
 }
+/* tiene talles cargados pero todos en 0: se muestra como "Sin stock" si hay foto */
+function agotado(d){ return !!String(d.talles||"").trim() && !talles(d).length; }
 /* stock de un talle, buscado en los datos vivos; si no esta, el guardado */
 function stockDe(x){
   const d=DATA.filter(p=>p.club===x.club&&p.modelo===x.modelo
@@ -95,6 +97,7 @@ function visibles(){
   return DATA.filter(d=>{
     if(String(d.mostrar).toUpperCase().indexOf("NO")===0) return false;
     if(!d.club) return false;
+    if(agotado(d)&&!fotos(d).length) return false;
     if(filtro==="camiseta"&&d.tipo.toLowerCase()!=="camiseta") return false;
     if(filtro==="short"&&d.tipo.toLowerCase()!=="short") return false;
     if(filtro==="est\u00e1ndar"&&d.calidad.toLowerCase().indexOf("est")!==0) return false;
@@ -107,7 +110,7 @@ function visibles(){
       if(t.indexOf(texto)<0) return false;
     }
     return true;
-  }).sort((a,b)=>a.orden-b.orden);
+  }).sort((a,b)=>(agotado(a)-agotado(b))||(a.orden-b.orden));
 }
 function qualCls(d){
   const c=(d.calidad||"").toLowerCase();
@@ -129,15 +132,16 @@ function ultimos(ts){
     +esc(u.join(" \u00b7 "))+'</div>';
 }
 function tarjeta(d){
-  const ts=talles(d), fs=fotos(d,500);
+  const ts=talles(d), fs=fotos(d,500), ago=agotado(d);
   const q=qualCls(d);
   const img=fs.length
     ? '<img src="'+esc(fs[0])+'" alt="'+esc(d.club+" "+d.modelo)+'" loading="lazy" '
       +'onerror="this.parentNode.innerHTML=NOIMG">'
     : NOIMG;
-  return '<article class="card"><button class="ph" data-ficha="'+esc(slug(d))+'" '
+  return '<article class="card'+(ago?" sin":"")+'"><button class="ph" data-ficha="'+esc(slug(d))+'" '
     +'aria-label="Ver '+esc(d.club+" "+d.modelo)+'">'+img
-    +(d.nota?'<div class="tag">'+esc(d.nota)+'</div>':'')
+    +(ago?'<div class="tag no">Sin stock</div>'
+      :d.nota?'<div class="tag">'+esc(d.nota)+'</div>':'')
     +(fs.length>1?'<div class="nfotos">'+fs.length+' fotos</div>':'')
     +'<div class="qual'+q+'">'+esc(d.calidad||d.tipo)+'</div></button>'
     +'<div class="body">'
@@ -146,17 +150,18 @@ function tarjeta(d){
     +(dorsalTxt(d)?'<div class="dors">Dorsal '+esc(dorsalTxt(d))+'</div>':'')
     +'<div class="sizes">'
     +(ts.length ? ts.map(x=>botonTalle(d,x)).join("")
+      : ago ? '<span class="agot">Sin stock</span>'
       : '<button class="sz" data-consulta="1" data-prenda="'+esc(nombre(d))+'">Consultar</button>')
     +'</div>'+ultimos(ts)
     +(ts.length?'<div class="addwrap" hidden><button class="btn add">Agregar a mi pedido</button></div>':'')
-    +'<div class="hint">'+(ts.length?"Eleg\u00ed tu talle":"Escribinos por WhatsApp")+'</div>'
+    +(ago?'':'<div class="hint">'+(ts.length?"Eleg\u00ed tu talle":"Escribinos por WhatsApp")+'</div>')
     +'<div class="price">'+esc(money(d.precio))+'</div></div></article>';
 }
 
 /* ---------- ficha de producto ---------- */
 let FOTO=0, FICHA=null, FICHA_PUSH=false;
 function fichaHTML(d){
-  const ts=talles(d), fs=fotos(d,1100), th=fotos(d,160);
+  const ts=talles(d), fs=fotos(d,1100), th=fotos(d,160), ago=agotado(d);
   const q=qualCls(d);
   const main=fs.length
     ? '<img id="fimg" src="'+esc(fs[FOTO]||fs[0])+'" alt="'+esc(d.club+" "+d.modelo)+'">'
@@ -171,16 +176,17 @@ function fichaHTML(d){
        +(d.dorsal?" \u00b7 con dorsal "+d.dorsal:" \u00b7 lisa")
        +" \u00b7 tela versi\u00f3n jugador. Antes de cerrar la compra te mandamos fotos y video "
        +"de la prenda exacta que te llev\u00e1s.");
-  return '<div class="fbody"><div class="fgal"><div class="fmain">'+main+'</div>'+thumbs+'</div>'
+  return '<div class="fbody'+(ago?" sin":"")+'"><div class="fgal"><div class="fmain">'+main+'</div>'+thumbs+'</div>'
     +'<div class="finfo">'
     +'<div class="fqual'+q+'">'+esc(d.calidad||d.tipo)+'</div>'
     +'<h2 class="fclub">'+esc(d.club)+'</h2>'
     +'<div class="fmod">'+esc(d.modelo)+' \u00b7 '+esc(cap(d.tipo))
     +(dorsalTxt(d)?' \u00b7 Dorsal '+esc(dorsalTxt(d)):'')+'</div>'
     +'<div class="fprice">'+esc(money(d.precio))+'</div>'
-    +'<div class="flab">Talles disponibles</div>'
+    +(ago?'':'<div class="flab">Talles disponibles</div>')
     +'<div class="sizes">'
     +(ts.length ? ts.map(x=>botonTalle(d,x)).join("")
+      : ago ? '<span class="agot">Sin stock</span>'
       : '<button class="sz" data-consulta="1" data-prenda="'+esc(nombre(d))+'">Consultar</button>')
     +'</div>'+ultimos(ts)
     +(ts.length?'<div class="addwrap" hidden><button class="btn add">Agregar a mi pedido</button></div>':'')
@@ -236,8 +242,9 @@ function render(){
   const grid=document.getElementById("grid");
   if(grid){
     const list=visibles(), st=document.getElementById("state");
+    const hay=list.filter(d=>!agotado(d)).length;
     document.getElementById("count").textContent =
-      list.length+(list.length===1?" modelo disponible":" modelos disponibles");
+      hay+(hay===1?" modelo disponible":" modelos disponibles");
     if(!list.length){
       grid.innerHTML=""; st.style.display="block";
       st.textContent="No encontramos nada con esa b\u00fasqueda. Prob\u00e1 con el nombre del club.";
@@ -248,7 +255,7 @@ function render(){
   }
   const dest=document.getElementById("destacados");
   if(dest){
-    const l=visibles().slice(0,DESTACADOS);
+    const l=visibles().filter(d=>!agotado(d)).slice(0,DESTACADOS);
     dest.innerHTML=l.map(tarjeta).join("");
   }
 }

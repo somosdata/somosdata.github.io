@@ -13,6 +13,10 @@ Los productos salen de la planilla de Google "Data Club · Catálogo web"
 Cambiar un precio, marcar `Mostrar = NO` o agregar una fila se refleja
 en la web sin tocar código.
 
+Talles: `M` = 1 unidad, `M(3)` = 3, `M(0)` = agotado. Si todos los talles
+están en `(0)`, el producto se muestra al final como "Sin stock" cuando tiene
+foto, y se oculta cuando no tiene. Para eso, dejar `Mostrar = SI`.
+
 Todo está en la carpeta `dataclub/`:
 
 - `index.html` y las carpetas `productos/`, `nosotros/`, `envios/`,
