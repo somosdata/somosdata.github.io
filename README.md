@@ -1,10 +1,11 @@
 # somosdata.github.io
 
-Sitio de Data (Paraná, Entre Ríos), con dos webs:
+Sitio de Data (Paraná, Entre Ríos), con dos webs y una herramienta:
 
 - `/` — portada con links a las dos marcas (`index.html`)
 - `/dataclub/` — Data Club, camisetas y shorts de fútbol
 - `/datamarketing/` — Data Marketing, agencia de marketing (una sola página, `datamarketing/index.html`)
+- `/altas/` — formulario y bienvenida para clientes nuevos; `/altas/panel/` es el panel del equipo (con contraseña)
 
 ## Data Club
 
@@ -33,3 +34,13 @@ Todo está en la carpeta `dataclub/`:
   después de editarlo; no editar los `index.html` a mano. Las rutas
   llevan el prefijo `/dataclub` (constante `BASE`).
 - `sync_fotos.py` — arma `fotos.json`; correrlo desde la carpeta `dataclub/`
+
+## Altas de clientes
+
+Los datos se guardan en Supabase (proyecto `data-marketing`), nunca en este repositorio.
+
+- `altas/campos.js` — las preguntas, los servicios que las activan y cómo se calcula el avance. Para cambiar el formulario, se edita solo este archivo.
+- `altas/index.html` y `altas/cliente.js` — bienvenida y formulario. Cada cliente entra con su propio enlace.
+- `altas/panel/` — lista de clientes, ficha, recordatorios y llamada de arranque.
+
+La clave que figura en `campos.js` es la pública. Los permisos los controla la base.

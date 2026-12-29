@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Altas de clientes</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Roboto+Slab:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="../estilo.css?v=1">
+<style>
+.pag{padding-block:28px 80px}.avisos{background:var(--claro);color:var(--negro);padding-block:10px}.avisos a{color:var(--negro);font-weight:600}
+.filtros{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px);gap:10px;margin-bottom:8px}
+.cl{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.5fr) minmax(0,190px) auto;gap:10px 28px;align-items:center;border-bottom:1px solid var(--line);padding-block:18px}
+.cl h2{font-size:20px}.cl h2 a{color:var(--ink);text-decoration:none}.cl h2 a:hover{text-decoration:underline}.cl .barra{margin-bottom:7px}.cl p{line-height:1.4}
+@media(max-width:900px){.cl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cl>:nth-child(2){grid-column:1/-1;grid-row:2}.cl>:nth-child(4){justify-self:end}}
+@media(max-width:560px){.cl{grid-template-columns:minmax(0,1fr)}.cl>:nth-child(4){justify-self:start}.filtros{grid-template-columns:minmax(0,1fr)}}
+.vacio{background:var(--t1);border-radius:10px;padding:clamp(28px,6vw,64px);margin-top:20px}.vacio p{max-width:52ch;margin:10px 0 22px}
+.cabe{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:end;margin-bottom:18px}.cabe h1{font-size:clamp(30px,4vw,44px)}.acc{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:760px){.cabe{grid-template-columns:minmax(0,1fr)}}
+.det{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:32px clamp(28px,4vw,56px);margin-top:28px;align-items:start}@media(max-width:900px){.det{grid-template-columns:minmax(0,1fr)}}
+.det h2{margin-bottom:8px}.det h2 .num{font-weight:400;color:var(--soft)}.det section+section{margin-top:36px}
+.it{border-top:1px solid var(--line);padding-block:12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center}.it .m{display:flex;flex-wrap:wrap;gap:0 16px;justify-content:flex-end}
+.it b{font-weight:600}.it .et{margin-left:6px}.it dl{grid-column:1/-1;font-size:15px}.it dl div{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:0 16px;padding-block:3px}.it dt{color:var(--soft)}.it dd{overflow-wrap:anywhere;white-space:pre-line}@media(max-width:560px){.it{grid-template-columns:minmax(0,1fr)}.it .m{justify-content:flex-start}.it dl div{grid-template-columns:minmax(0,1fr)}}
+.mu{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:-3px;margin-right:5px;border:1px solid var(--line)}
+aside>div{background:var(--t1);border-radius:10px;padding:20px}aside>div+div{margin-top:14px}aside .lla{background:var(--claro);color:var(--negro);color-scheme:light;--line:#2b678a;--campo:#fff;--ink:#0b1a1d}aside .num{font-size:27px;font-weight:300;line-height:1.15;display:block;margin:6px 0 8px}aside .num::first-letter{text-transform:uppercase}aside a{display:inline-block;padding-block:4px}aside .lla a,aside .lla button{color:var(--negro)}aside dl div{padding-block:5px}aside dt{color:var(--soft);font-size:14px}aside dd{overflow-wrap:anywhere}
+dialog{border:0;border-radius:10px;padding:0;width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--bg);color:var(--ink);overscroll-behavior:contain}dialog::backdrop{background:#050706b3}dialog form{padding:22px clamp(16px,4vw,28px)}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;margin-top:16px}.g .w{grid-column:1/-1}.g label>span:first-child,legend{display:block;font-size:15px;font-weight:500;margin-bottom:4px;padding:0}.g small{display:block;color:var(--soft);font-size:14px;margin-top:4px}.g .chips label>span:first-child{margin:0}fieldset{border:0;margin:0;padding:0}
+.g .chips input+span{font-weight:400}@media(max-width:520px){.g>*{grid-column:1/-1}}
+.fin{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:22px}.fin .izq{margin-right:auto}.err{color:var(--mal);margin-top:12px}.borr{color:var(--mal)!important}
+.ing{max-width:420px;margin-inline:auto;padding-block:clamp(40px,10vh,110px)}.ing h1{font-size:34px;margin-bottom:22px}.ing label{display:block;margin-bottom:14px;font-weight:500}.ing input{margin-top:4px;font-weight:400}.ing button{width:100%}
+</style>
+</head>
+<body>
+<header class="top"><div class="band fila"><a class="logo" id="logo" href="#"></a><div class="acc" id="menu" hidden><button data-a="config">Datos de la agencia</button><button data-a="salir">Salir</button><button class="pri" data-a="nuevo">Nuevo cliente</button></div></div></header>
+<div id="avisos" class="avisos" hidden></div>
+<main id="vista" class="band"><p class="pag soft">Abriendo…</p></main>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="../campos.js?v=1"></script>
+<script src="panel.js?v=1"></script>
+</body>
+</html>
